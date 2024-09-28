@@ -9,6 +9,11 @@ Apply the patch: `bspatch acs.exe.ori acs.exe patchfile`
 
 Move the newly patched acs.exe in your Assetto Corsa installation folder.
 
+### Synchronization
+The patched ACS creates two Windows wide-string named events: a "go" event named "GODRAYS" and a "done" event named "DOUBLESIDED".
+
+First, you may apply some input, for example via VJoy. Then, while holding that input, you can set the "go" event once to get Assetto Corsa to advance one physics step. You can then wait for the "done" event before reading the results via the Assetto Corsa shared memory interface, and then repeat. See [Creating the patch from scratch](#creating-the-patch-from-scratch) for more details.
+
 ### Creating the patch from scratch
 The patched executable must be first crafted by hand. I used [Ghidra](https://github.com/NationalSecurityAgency/ghidra).
 _Kunos Simulazioni s.r.l_ was kind enough to leave the .pdb file in the Assetto Corsa installation folder (thanks), so you should also load that into your tool.
@@ -25,7 +30,7 @@ You'll also need two names for the events. I used some strings which i found in 
 - go: "GODRAYS"
 - done: "DOUBLESIDED"
 
-At this point you can fit the new logic. In the first NOP-slide (before step):
+At this point you can fit the new logic. In the first NOP-slide (before input poll):
 ```asm
   MOV        RAX,qword ptr [RSP + go_evt_handle]
 
@@ -53,7 +58,7 @@ wait_for_go:
   JZ         go_error
 ```
 
-and in the second:
+and in the second (after all step-completed handlers have been called):
 
 ```asm
 
