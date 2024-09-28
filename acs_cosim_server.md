@@ -86,4 +86,4 @@ set_done:
 At this point you have your executable, so you don't really need to create a patchfile.
 
 Anyhow, if you want, you could use `bsdiff` (see [Applying the patch](#applying-the-patch)) to create it:
-`bsdiff acs.exe.ori acs.exe.patched patch`
+`bsdiff acs.exe.ori acs.exe.patched patchfile`
