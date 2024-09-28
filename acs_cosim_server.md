@@ -1,7 +1,9 @@
 ### Applying the patch
 I expect it is illegal to distribute the patched executable directly, so instead i distribute a patchfile, which you can obtain from the [releases](https://github.com/Shibodd/acs_cosim/releases) page of this repo (or of course you can create your own - see [Creating the patch from scratch](#creating-the-patch-from-scratch)).
 
-The patch can be applied by using `bspatch`, another free utility from the [bsdiff project](http://www.daemonology.net/bsdiff/). It is available on the Ubuntu official APT repos, so i suggest you to just use an UNIX system.
+The patch can be applied by using `bspatch`, a free utility from the [bsdiff project](http://www.daemonology.net/bsdiff/). It is available on the Ubuntu official APT repos, so i suggest you to just use an UNIX system.
+
+First, verify that your version of acs.exe matches the one that was used to create the patchfile: `md5sum -c acs.exe.md5` or `sha1sum -c acs.exe.sha1` or `sha256sum -c acs.exe.sha256`, use the one you prefer.
 
 Backup the original acs.exe: `mv acs.exe acs.exe.ori`
 
